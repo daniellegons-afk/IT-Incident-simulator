@@ -1,9 +1,10 @@
-import {scenarios, opening} from "./scenarios.mjs";
+import {scenarios} from "./scenarios.mjs";
 import { checkstep, countSteps } from "./grader.mjs";
 import readline from 'readline/promises';
 import {stdin as input, stdout as output} from 'process';
+import { buildPrompt } from "./persona.mjs";
 
-const db = scenarios.find(s => s.name === "Database outage");
+const db = scenarios[Math.floor(Math.random() * scenarios.length)];
 
 function engineerReply(message, scenario) {
     if (scenario.checkpoints.some(step => checkstep(message, step))) {
@@ -12,7 +13,8 @@ function engineerReply(message, scenario) {
     return "That didnt work, what do I do now";
 }
 
-console.log(`Engineer: ${opening}`);
+
+console.log(`Engineer: ${db.opening}`);
 
 const rl = readline.createInterface({ input, output });
 const messages = [];
@@ -23,7 +25,10 @@ for (let i = 0; i < 3; i++) {
     console.log(`Engineer: ${engineerReply(text, db)}`);
 }
 
+
 rl.close();
+
+console.log(buildPrompt(db, messages));
 
 const positions = db.checkpoints.map(step => messages.findIndex(m => checkstep(m, step)));
 
