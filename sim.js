@@ -3,16 +3,26 @@ import { checkstep, countSteps } from "./grader.mjs";
 import readline from 'readline/promises';
 import {stdin as input, stdout as output} from 'process';
 import { buildPrompt } from "./persona.mjs";
+import {askModel} from "./bedrock.mjs";
 
 const db = scenarios[Math.floor(Math.random() * scenarios.length)];
 
-function engineerReply(message, scenario) {
+function scriptedReply(message, scenario) {
     if (scenario.checkpoints.some(step => checkstep(message, step))) {
         return "Okay, whats the next step?";
     }
     return "That didnt work, what do I do now";
 }
 
+async function engineerReply(message,scenario){
+    try{
+        return await askModel(buildPrompt(scenario,messages));
+
+    }catch (err){
+        console.log("(model unavailable, using scripted reply");
+        return scriptedReply(message, scenario);
+    }
+}
 
 console.log(`Engineer: ${db.opening}`);
 
@@ -22,7 +32,7 @@ const messages = [];
 for (let i = 0; i < 3; i++) {
     const text = await rl.question("Trainee: ");
     messages.push(text);
-    console.log(`Engineer: ${engineerReply(text, db)}`);
+    console.log(`Engineer: ${await engineerReply(text,db)}`);;
 }
 
 
