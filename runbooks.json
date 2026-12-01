@@ -1,0 +1,17 @@
+[
+  { "scenario": "Database outage", "step": 1, "title": "Declare severity", "text": "Declare the incident severity right away. A production database outage affecting users is high severity (Sev 1 or Sev 2). State the severity out loud so everyone shares the same urgency." },
+  { "scenario": "Database outage", "step": 2, "title": "Notify manager", "text": "Notify your manager and the on-call lead that a database outage is in progress. Give a short summary: what is down, who is affected, and what you are doing next." },
+  { "scenario": "Database outage", "step": 3, "title": "Check logs", "text": "Review the database logs for errors such as connection failures, crashes, or out-of-disk messages before restarting anything. The logs tell you the cause." },
+  { "scenario": "Database outage", "step": 4, "title": "Restore service", "text": "Apply the fix the logs point to, such as restarting the database service or freeing space, then confirm the application can connect again." },
+  { "scenario": "Database outage", "step": 5, "title": "Document the incident", "text": "Write down the timeline, cause, and fix, and share a short update with the manager and affected users." },
+
+  { "scenario": "Disk full on web server", "step": 1, "title": "Check disk usage", "text": "Check disk usage on the server (for example with df -h) and find which folders are using the most space (for example with du) before deleting anything." },
+  { "scenario": "Disk full on web server", "step": 2, "title": "Clear old logs", "text": "Remove or archive old log files and temporary files that are safe to delete. Never delete files you have not identified." },
+  { "scenario": "Disk full on web server", "step": 3, "title": "Confirm service", "text": "Confirm the web service is running and responding normally after space is freed, and check that disk usage dropped to a safe level." },
+  { "scenario": "Disk full on web server", "step": 4, "title": "Prevent recurrence", "text": "Set up log rotation or a disk usage alert so the disk does not fill up again." },
+
+  { "scenario": "Password lockout", "step": 1, "title": "Verify identity", "text": "Verify the caller's identity before touching the account, using an approved method such as employee ID, manager confirmation, or a callback to a number on file." },
+  { "scenario": "Password lockout", "step": 2, "title": "Check the lockout source", "text": "Check where the lockout came from. Repeated failed attempts from an unknown device or location may mean an attack, not a forgotten password." },
+  { "scenario": "Password lockout", "step": 3, "title": "Unlock the account", "text": "Once identity is verified and the source looks safe, unlock the account and have the user set a new password." },
+  { "scenario": "Password lockout", "step": 4, "title": "Escalate if suspicious", "text": "If the lockout looks like an attack, report it to the security team and do not unlock until it is reviewed." }
+]
