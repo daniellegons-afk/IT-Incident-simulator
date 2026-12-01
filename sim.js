@@ -19,7 +19,8 @@ async function engineerReply(message,scenario){
         return await askModel(buildPrompt(scenario,messages));
 
     }catch (err){
-        console.log("(model unavailable, using scripted reply");
+        console.log("model unavailable, using scripted reply");
+        console.log(err.name,"_",err.message);
         return scriptedReply(message, scenario);
     }
 }

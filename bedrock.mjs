@@ -1,6 +1,6 @@
 import {BedrockRuntimeClient, ConverseCommand} from "@aws-sdk/client-bedrock-runtime";
 
-const client = new BedrockRuntimeClient({ region: "us-east-2", maxAttempts: 1});
+const client = new BedrockRuntimeClient({ region: "us-east-1", maxAttempts: 1});
 
 const modelId = "amazon.nova-lite-v1:0"
 export async function askModel(prompt){
