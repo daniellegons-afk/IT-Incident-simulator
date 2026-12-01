@@ -3,13 +3,12 @@ import { MongoClient } from "mongodb";
 import { embed} from "./embed.mjs"
 
 const client = new MongoClient(process.env.MONGODB_URI);
+const runbooks = client.db("Incident_sim").collection("runbooks");
 
-try{
-    await client.connect();
-    const runbooks = client.db("Incident_sim").collection("runbooks");
+export async function findSteps(scenarioName, text){
+    try{
 
-    const question = "what should I check before retarting the database?";
-    const queryVector = await embed(question);
+    const queryVector = await embed(text);
 
     const results = await runbooks.aggregate([
 
@@ -20,7 +19,7 @@ try{
                 queryVector: queryVector,
                 numCandidates: 20,
                 limit: 3,
-                filter: { scenario: "Database outage" }
+                filter: { scenario: scenarioName }
             }
         },
         {
@@ -33,10 +32,13 @@ try{
             }
         }
     ]).toArray();
-    console.log(results);
+    return results ;
 
 } catch(err) {
     console.log(err.name, err. message);
-} finally{
+    return[];
+}
+}
+export async function closeDb(){
     await client.close();
 }
