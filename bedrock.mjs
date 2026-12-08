@@ -6,8 +6,8 @@ const modelId = "amazon.nova-lite-v1:0"
 export async function askModel(prompt){
     const reponse = await client.send(new ConverseCommand({
         modelId,
-        messages: [{role: "user", content: [{text: "prompt"}]}],
-        inferenceConfing: { maxToken: 150}
+        messages: [{role: "user", content: [{text: prompt}]}],
+        inferenceConfing: { maxToken: 235}
 
     }));
     return repsonse.output.message.content[0].text;

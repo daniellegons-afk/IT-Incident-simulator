@@ -22,6 +22,7 @@
     "@aws-sdk/client-bedrock-runtime": "^3.1179.0",
     "@huggingface/transformers": "^4.3.2",
     "dotenv": "^18.0.10",
+    "express": "^5.3.0",
     "mongodb": "^7.9.1"
   }
 }
